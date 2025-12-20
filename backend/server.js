@@ -43,13 +43,28 @@ if (process.env.NODE_ENV === 'development') {
 app.use(helmet());
 
 // Enable CORS
+const allowedOrigins = [
+  'http://localhost:8080',
+  'http://localhost:3000',
+  'https://collabz-frontend.onrender.com', // Explicitly add your frontend URL
+];
+
+// Add FRONTEND_URL from environment if it exists
+if (process.env.FRONTEND_URL) {
+  allowedOrigins.push(process.env.FRONTEND_URL);
+}
+
 app.use(cors({
-  origin: [
-    'http://localhost:8080',
-    'http://localhost:3000',
-    process.env.FRONTEND_URL,
-    'null' // allow file:// origins during local testing when pages are opened directly
-  ],
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps, Postman, or file://)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
