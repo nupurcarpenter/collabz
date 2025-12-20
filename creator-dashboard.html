@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Dashboard - Collabzy</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Collabzy<span>✨</span></div>
+        <nav>
+            <a href="creator-dashboard.html" style="color: #10B981;">Dashboard</a>
+            <a href="discover-brands.html">🔍 Discover Brands</a>
+            <a href="#budget-proposals">💰 Proposals</a>
+            <a href="messages.html">💬 Messages</a>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Welcome Hero -->
+        <section class="welcome-hero">
+            <div class="welcome-content">
+                <div class="welcome-badge">
+                    <span>👤</span>
+                    <span>Creator Dashboard</span>
+                </div>
+                <h1 class="welcome-title">Welcome back, <span id="creatorName">Creator</span>!</h1>
+                <p class="welcome-subtitle">Manage your collaborations, connect with brands, and grow your influence.</p>
+                <div class="welcome-actions">
+                    <a href="discover-brands.html" class="btn btn-primary">🔍 Discover Brands</a>
+                    <a href="messages.html" class="btn btn-outline">💬 View Messages</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Creator Profile Section (Instagram Style) -->
+        <section class="profile-section">
+            <div class="profile-card">
+                <div class="profile-container">
+                    <div class="profile-left">
+                        <div class="profile-picture">
+                            <img id="creatorLogo" src="assets/logos/default-creator-logo.svg" alt="Creator Logo">
+                            <button onclick="document.getElementById('logoUpload').click()" class="change-photo-btn">
+                                Change profile photo
+                            </button>
+                        </div>
+                        <input type="file" id="logoUpload" accept="image/*" style="display: none;" onchange="handleLogoUpload(event)">
+                    </div>
+                    <div class="profile-right">
+                        <div class="profile-username">
+                            <h2 id="profileName">Creator Name</h2>
+                            <button onclick="document.getElementById('logoUpload').click()" class="btn-edit">Edit profile</button>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-item-inline">
+                                <span class="stat-value-inline" id="totalPosts">84</span>
+                                <span class="stat-label-inline">posts</span>
+                            </div>
+                            <div class="stat-item-inline">
+                                <span class="stat-value-inline" id="totalFollowersStat">127K</span>
+                                <span class="stat-label-inline">followers</span>
+                            </div>
+                            <div class="stat-item-inline">
+                                <span class="stat-value-inline" id="totalCollabsStat">725</span>
+                                <span class="stat-label-inline">collabs</span>
+                            </div>
+                        </div>
+                        <div class="profile-bio">
+                            <p class="bio-name"><strong id="creatorFullName">Creator Name</strong></p>
+                            <p class="bio-text">Content Creator & Influencer ✨<br>Spreading positivity worldwide 🌟</p>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="profile-bio" style="margin-top: 12px;">
+                            <p class="bio-name"><strong>Social Links</strong></p>
+                            <div id="socialLinks" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+                            <div style="margin-top: 10px; display: grid; gap: 8px; grid-template-columns: 1fr 1fr;">
+                                <input id="instagramLinkInput" type="url" placeholder="https://instagram.com/yourusername" style="padding: 10px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); background: rgba(0,0,0,0.4); color: #fff;">
+                                <input id="youtubeLinkInput" type="url" placeholder="https://youtube.com/@yourchannel" style="padding: 10px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); background: rgba(0,0,0,0.4); color: #fff;">
+                                <input id="pinterestLinkInput" type="url" placeholder="https://pinterest.com/yourusername" style="padding: 10px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3); background: rgba(0,0,0,0.4); color: #fff;">
+                                <button id="saveSocialLinksBtn" class="btn btn-primary" style="grid-column: 1 / -1;">Save Links</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-icon">🤝</span>
+                <div class="stat-value" id="activeCollabs">0</div>
+                <div class="stat-label">Active Collaborations</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">👥</span>
+                <div class="stat-value" id="totalBrandsCount">0</div>
+                <div class="stat-label">Brands on Collabzy</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">⭐</span>
+                <div class="stat-value" id="rating">0.0</div>
+                <div class="stat-label">Rating</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">💰</span>
+                <div class="stat-value" id="earnings">$0</div>
+                <div class="stat-label">Total Earnings</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">⚡ Quick Actions</h2>
+                    <p class="section-subtitle">Jump into what matters most</p>
+                </div>
+            </div>
+            <div class="links-grid">
+                <a href="discover-brands.html" class="link-card">
+                    <div class="link-icon">🔍</div>
+                    <div class="link-content">
+                        <h3>Discover Brands</h3>
+                        <p>Find brands looking for collaborations</p>
+                    </div>
+                </a>
+                <a href="messages.html" class="link-card">
+                    <div class="link-icon">💬</div>
+                    <div class="link-content">
+                        <h3>Messages</h3>
+                        <p>Chat with brands and manage conversations</p>
+                    </div>
+                </a>
+                <a href="#" class="link-card">
+                    <div class="link-icon">📈</div>
+                    <div class="link-content">
+                        <h3>Performance Analytics</h3>
+                        <p>Track your engagement and growth</p>
+                    </div>
+                </a>
+                <a href="#" class="link-card">
+                    <div class="link-icon">💼</div>
+                    <div class="link-content">
+                        <h3>My Collaborations</h3>
+                        <p>View and manage all your partnerships</p>
+                    </div>
+                </a>
+                <a href="#" class="link-card">
+                    <div class="link-icon">📝</div>
+                    <div class="link-content">
+                        <h3>Edit Profile</h3>
+                        <p>Update your portfolio and information</p>
+                    </div>
+                </a>
+                <a href="#" class="link-card">
+                    <div class="link-icon">⚙️</div>
+                    <div class="link-content">
+                        <h3>Settings</h3>
+                        <p>Manage your account and preferences</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Budget Proposals from Brands -->
+        <section class="section" id="budget-proposals">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">💰 Budget Proposals from Brands</h2>
+                    <p class="section-subtitle">Review and respond to collaboration offers</p>
+                </div>
+            </div>
+            <div id="proposalsContainer" style="margin-top: 20px;">
+                <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.6);">
+                    Loading proposals...
+                </div>
+            </div>
+        </section>
+
+        <!-- Brands Directory (Quick Chat) -->
+        <section class="section" id="brands-directory-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">🏢 Brands Directory</h2>
+                    <p class="section-subtitle">Browse brands and start a chat</p>
+                </div>
+            </div>
+            <div id="brandsDirectory" class="links-grid"></div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">📊 Recent Activity</h2>
+                    <p class="section-subtitle">Stay updated with your latest interactions</p>
+                </div>
+            </div>
+            <div class="links-grid">
+                <div class="link-card" style="cursor: default;">
+                    <div class="link-icon">🎯</div>
+                    <div class="link-content">
+                        <h3>Getting Started</h3>
+                        <p>Complete your profile to attract more brands</p>
+                    </div>
+                </div>
+                <div class="link-card" style="cursor: default;">
+                    <div class="link-icon">💡</div>
+                    <div class="link-content">
+                        <h3>Creator Tips</h3>
+                        <p>Learn how to maximize your collaborations</p>
+                    </div>
+                </div>
+                <div class="link-card" style="cursor: default;">
+                    <div class="link-icon">📖</div>
+                    <div class="link-content">
+                        <h3>Help Center</h3>
+                        <p>Find answers to common questions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+
+        // Load creator profile
+        async function loadCreatorProfile() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+            if (!token) {
+                window.location.href = 'creatorlogin.html';
+                return;
+            }
+
+            // Display creator name
+            document.getElementById('creatorName').textContent = user.name || 'Creator';
+            document.getElementById('profileName').textContent = user.name || 'Creator Name';
+            document.getElementById('creatorFullName').textContent = user.name || 'Creator Name';
+
+            // Load dashboard stats (placeholder for now)
+            try {
+                // You can fetch real data from your backend here
+                document.getElementById('activeCollabs').textContent = '5';
+                document.getElementById('totalFollowers').textContent = '127K';
+                document.getElementById('rating').textContent = '4.8';
+                document.getElementById('earnings').textContent = '$8.5K';
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Handle logo upload
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Check file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file');
+                return;
+            }
+
+            // Check file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size should be less than 5MB');
+                return;
+            }
+
+            // Read and display the image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const logoImg = document.getElementById('creatorLogo');
+                logoImg.src = e.target.result;
+                
+                // Save to localStorage (in production, upload to server)
+                localStorage.setItem('creatorLogo', e.target.result);
+                
+                alert('Logo uploaded successfully! ✨');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Load saved logo if exists
+        function loadSavedLogo() {
+            const savedLogo = localStorage.getItem('creatorLogo');
+            if (savedLogo) {
+                document.getElementById('creatorLogo').src = savedLogo;
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Load budget proposals from brands
+        async function loadBudgetProposals() {
+            const token = localStorage.getItem('token');
+            
+            try {
+                const response = await fetch(`${API_URL}/brand-creator/creator-proposals`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                const container = document.getElementById('proposalsContainer');
+
+                if (data.success && data.data.length > 0) {
+                    container.innerHTML = data.data.map(proposal => `
+                        <div class="link-card" style="margin-bottom: 16px; padding: 20px;">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                                    <div>
+                                        <h3 style="color: #10B981; margin-bottom: 8px;">Brand Proposal</h3>
+                                        <p style="color: rgba(255, 255, 255, 0.7); margin: 4px 0;">
+                                            <strong>Amount:</strong> <span style="color: #10B981; font-size: 18px; font-weight: 700;">$${proposal.amount}</span> ${proposal.currency}
+                                        </p>
+                                        <p style="color: rgba(255, 255, 255, 0.7); margin: 4px 0;">
+                                            <strong>Campaign:</strong> ${proposal.campaignType.replace(/_/g, ' ').toUpperCase()}
+                                        </p>
+                                        <p style="color: rgba(255, 255, 255, 0.7); margin: 8px 0 0 0;">
+                                            <strong>Message:</strong><br>${proposal.message || 'No message'}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <span style="padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; 
+                                            background: ${proposal.status === 'accepted' ? 'rgba(16, 185, 129, 0.2)' : 
+                                                         proposal.status === 'rejected' ? 'rgba(239, 68, 68, 0.2)' : 
+                                                         'rgba(16, 185, 129, 0.2)'};
+                                            color: ${proposal.status === 'accepted' ? '#10B981' : 
+                                                    proposal.status === 'rejected' ? '#ef4444' : '#10B981'};">
+                                            ${proposal.status.toUpperCase()}
+                                        </span>
+                                    </div>
+                                </div>
+                                ${proposal.status === 'pending' ? `
+                                    <div style="display: flex; gap: 10px; margin-top: 12px;">
+                                        <button onclick="updateProposalStatus('${proposal._id}', 'accepted')" class="btn-primary" style="flex: 1; padding: 10px;">
+                                            Accept
+                                        </button>
+                                        <button onclick="updateProposalStatus('${proposal._id}', 'rejected')" class="btn-outline" style="flex: 1; padding: 10px;">
+                                            Reject
+                                        </button>
+                                        <button onclick="updateProposalStatus('${proposal._id}', 'negotiating')" class="btn-outline" style="flex: 1; padding: 10px;">
+                                            Negotiate
+                                        </button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.6);">
+                            <p>No budget proposals yet.</p>
+                            <p style="margin-top: 12px;">Brands will see your profile if you've allowed reach visibility!</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading proposals:', error);
+                document.getElementById('proposalsContainer').innerHTML = 
+                    '<div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.6);">Error loading proposals</div>';
+            }
+        }
+
+        // Update proposal status
+        async function updateProposalStatus(proposalId, status) {
+            const token = localStorage.getItem('token');
+
+            try {
+                const response = await fetch(`${API_URL}/brand-creator/proposal/${proposalId}/${status}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert(`Proposal ${status} successfully!`);
+                    loadBudgetProposals(); // Reload proposals
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error updating proposal:', error);
+                alert('Error updating proposal. Please try again.');
+            }
+        }
+
+        // Load profile on page load
+        window.addEventListener('load', () => {
+            loadCreatorProfile();
+            loadSavedLogo();
+            loadBudgetProposals();
+            loadSocialLinks();
+            loadBrandsCountAndList();
+        });
+
+        async function loadBrandsCountAndList() {
+            const token = localStorage.getItem('token');
+            try {
+                const res = await fetch(`${API_URL}/brand-creator/discover-brands`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data && data.success) {
+                    const count = data.count || (data.data ? data.data.length : 0);
+                    const statEl = document.getElementById('totalBrandsCount');
+                    if (statEl) statEl.textContent = count;
+
+                    const list = (data.data || []).slice(0, 6);
+                    const wrap = document.getElementById('brandsDirectory');
+                    if (wrap) {
+                        wrap.innerHTML = list.map(b => `
+                            <a class=\"link-card\" href=\"messages.html?userId=${b.user?._id || ''}&name=${encodeURIComponent(b.brandName || b.user?.name || 'Brand')}\"> 
+                                <div class=\"link-icon\">🏢</div>
+                                <div class=\"link-content\">
+                                    <h3>${b.brandName || b.user?.name || 'Brand'}</h3>
+                                    <p>${(b.category || []).slice(0,3).join(', ')}</p>
+                                </div>
+                            </a>
+                        `).join('');
+                    }
+                }
+            } catch (e) {
+                console.warn('Failed to load brands list', e);
+            }
+        }
+
+        // Social links helpers
+        function loadSocialLinks() {
+            const ig = localStorage.getItem('creatorInstagramUrl') || '';
+            const yt = localStorage.getItem('creatorYouTubeUrl') || '';
+            const pin = localStorage.getItem('creatorPinterestUrl') || '';
+            const igInput = document.getElementById('instagramLinkInput');
+            const ytInput = document.getElementById('youtubeLinkInput');
+            const pinInput = document.getElementById('pinterestLinkInput');
+            if (igInput) igInput.value = ig;
+            if (ytInput) ytInput.value = yt;
+            if (pinInput) pinInput.value = pin;
+            renderSocialLinks(ig, yt, pin);
+        }
+
+        function renderSocialLinks(ig, yt, pin) {
+            const wrap = document.getElementById('socialLinks');
+            if (!wrap) return;
+            const btn = (href, label) => `
+                <a href="${href}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="display:inline-flex;align-items:center;gap:8px;">
+                    ${label}
+                </a>`;
+            const parts = [];
+            if (ig) parts.push(btn(ig, '📷 Instagram'));
+            if (yt) parts.push(btn(yt, '🎥 YouTube'));
+            if (pin) parts.push(btn(pin, '📌 Pinterest'));
+            wrap.innerHTML = parts.length ? parts.join('') : '<span style="color: rgba(255,255,255,0.6);">No links added yet.</span>';
+        }
+
+        const saveBtn = document.getElementById('saveSocialLinksBtn');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+                const ig = document.getElementById('instagramLinkInput')?.value.trim() || '';
+                const yt = document.getElementById('youtubeLinkInput')?.value.trim() || '';
+                const pin = document.getElementById('pinterestLinkInput')?.value.trim() || '';
+                if (ig && !/^https?:\/\//i.test(ig)) { alert('Instagram URL must start with http(s)://'); return; }
+                if (yt && !/^https?:\/\//i.test(yt)) { alert('YouTube URL must start with http(s)://'); return; }
+                if (pin && !/^https?:\/\//i.test(pin)) { alert('Pinterest URL must start with http(s)://'); return; }
+                localStorage.setItem('creatorInstagramUrl', ig);
+                localStorage.setItem('creatorYouTubeUrl', yt);
+                localStorage.setItem('creatorPinterestUrl', pin);
+                renderSocialLinks(ig, yt, pin);
+                alert('Social links saved!');
+            });
+        }
+    </script>
+</body>
+</html>

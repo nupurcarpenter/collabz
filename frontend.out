@@ -1,0 +1,176 @@
+::ffff:127.0.0.1 - - [31/Oct/2025 01:30:08] "GET / HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 01:30:46] "GET /signup.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 01:30:46] "GET /image.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:30:46] code 404, message File not found
+::1 - - [31/Oct/2025 01:30:46] "GET /favicon.ico HTTP/1.1" 404 -
+::1 - - [31/Oct/2025 01:31:02] "GET / HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 01:31:02] "GET /main.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:31:04] "GET /brandlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:31:12] "GET /creatorlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:31:15] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:31:33] "GET /messages.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:31:33] "GET /messages.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:31:47] "GET /index.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 01:44:31] "GET /creatorlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:44:31] "GET /auth.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:44:31] "GET /image.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:44:35] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:44:35] "GET /dashboard.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:44:36] "GET /discover-brands.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:44:40] "GET /messages.html?brandId=69033ea81692f9949832c1f4&brandName=skincare HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 01:45:09] "GET /index.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:45:09] "GET /index.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:45:09] "GET /main.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:45:11] "GET /brandlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:45:17] "GET /brand-dashboard.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 01:45:17] "GET /assets/logos/default-brand-logo.svg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:45:19] "GET /discover-creators.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:45:41] "GET /messages.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 01:46:05] "GET /index.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:01:17] "GET / HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:01:17] "GET /index.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:01:17] "GET /main.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:01:20] "GET /brandlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:01:20] "GET /auth.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:01:20] "GET /image.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:01:24] "GET /brand-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:01:24] "GET /dashboard.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:01:24] "GET /assets/logos/default-brand-logo.svg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:59:19] "GET /brandlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:59:19] "GET /image.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 10:59:30] "GET /brand-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:03:21] "GET /brand-dashboard.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 11:03:21] "GET /dashboard.css HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 11:03:21] "GET /assets/logos/default-brand-logo.svg HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 11:03:24] "GET /brand-dashboard.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 11:03:24] "GET /dashboard.css HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 11:03:24] "GET /assets/logos/default-brand-logo.svg HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 11:03:25] code 404, message File not found
+::1 - - [31/Oct/2025 11:03:25] "GET /favicon.ico HTTP/1.1" 404 -
+::1 - - [31/Oct/2025 11:36:20] "GET /auth.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:36:35] "GET /messages.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:36:35] "GET /messages.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:36:41] "GET /discover-creators.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:36:48] "GET /index.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:36:48] "GET /index.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:36:48] "GET /main.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:36:50] "GET /creatorlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:36:58] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:36:58] "GET /assets/logos/default-creator-logo.svg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 11:37:06] "GET /discover-brands.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:41:23] "GET /index.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:41:23] "GET /index.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:41:23] "GET /main.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:42:31] "GET /creatorlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:42:31] "GET /auth.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:42:31] "GET /image.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:42:43] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:42:43] "GET /dashboard.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:42:43] "GET /assets/logos/default-creator-logo.svg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:43:32] "GET /discover-brands.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:43:49] "GET /brandlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:43:57] "GET /brand-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:43:57] "GET /assets/logos/default-brand-logo.svg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:45:32] "GET /signup.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:53:25] "GET /messages.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:53:25] "GET /messages.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 13:53:37] code 404, message File not found
+::1 - - [31/Oct/2025 13:53:37] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+::1 - - [31/Oct/2025 14:13:05] "GET /creator-dashboard.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 14:13:05] "GET /dashboard.css HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 14:13:05] "GET /assets/logos/default-creator-logo.svg HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 14:13:05] code 404, message File not found
+::1 - - [31/Oct/2025 14:13:05] "GET /favicon.ico HTTP/1.1" 404 -
+::1 - - [31/Oct/2025 14:13:44] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 14:13:49] code 404, message File not found
+::1 - - [31/Oct/2025 14:13:49] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+::1 - - [31/Oct/2025 14:16:29] "GET /creator-dashboard.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 14:16:29] "GET /dashboard.css HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 14:16:29] "GET /assets/logos/default-creator-logo.svg HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 14:16:29] code 404, message File not found
+::1 - - [31/Oct/2025 14:16:29] "GET /favicon.ico HTTP/1.1" 404 -
+::1 - - [31/Oct/2025 14:16:58] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 14:17:34] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 14:50:55] "GET /index.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 15:52:54] "GET /creatorlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 15:52:54] "GET /auth.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 15:52:54] "GET /image.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 15:53:01] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 15:53:08] "GET /discover-brands.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 15:53:15] "GET /index.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 15:53:15] "GET /main.jpg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:12:23] "GET /index.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:12:25] "GET /index.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 16:12:25] "GET /index.css HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 16:12:25] "GET /main.jpg HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 16:12:26] "GET /index.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 16:12:26] "GET /index.css HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 16:12:26] "GET /main.jpg HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 16:12:26] "GET /index.html HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 16:12:26] "GET /index.css HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 16:12:26] "GET /main.jpg HTTP/1.1" 200 -
+::1 - - [31/Oct/2025 16:12:27] code 404, message File not found
+::1 - - [31/Oct/2025 16:12:27] "GET /favicon.ico HTTP/1.1" 404 -
+::1 - - [31/Oct/2025 16:14:18] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:14:18] "GET /dashboard.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:14:18] "GET /assets/logos/default-creator-logo.svg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:14:35] "GET /messages.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:14:35] "GET /messages.css HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:43:21] "GET /brandlogin.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:43:27] "GET /brand-dashboard.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:43:27] "GET /assets/logos/default-brand-logo.svg HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:43:37] "GET /discover-creators.html HTTP/1.1" 304 -
+::1 - - [31/Oct/2025 16:43:57] "GET /creator-dashboard.html HTTP/1.1" 304 -
+::1 - - [13/Nov/2025 23:26:44] code 400, message Bad request version ('ÚÚ\\x13\\x01\\x13\\x02\\x13\\x03À+À/À,À0Ì©Ì¨À\\x13À\\x14\\x00\\x9c\\x00\\x9d\\x00/\\x005\\x01\\x00\\x06Ezz\\x00\\x00\\x00')
+::1 - - [13/Nov/2025 23:26:44] code 400, message Bad request version ('AÓk\\x91¨')
+::1 - - [13/Nov/2025 23:26:44] "\x16\x03\x01\x06²\x01\x00\x06®\x03\x03µ¶)ÏÃ]NâM\x91Ä\x90\x118\x07\x80´\x9c_\x0b\x9fTkÛ\x16­\x9dëÆ\x80°T HnÈ»/$\x96£.N¢½ðª¹\x9cá/tùJ\x12µÊ¢'x2f\x8fkß\x00 ÚÚ\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06Ezz\x00\x00\x00" 400 -
+::1 - - [13/Nov/2025 23:26:44] "\x16\x03\x01\x06ò\x01\x00\x06î\x03\x033\x02p°0\x84£\x1cúì®§Üý\x9dÀDgî÷ÅÕÂLEo\x9c\x893MLå ý\x8brJé]Y\x93M$\\Ï\x84ÍÅ`»Æz\x9dØÂ)¾©ê[\x95Wÿ\x19­\x00 ZZ\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06\x85\x1a\x1a\x00\x00\x00\x05\x00\x05\x01\x00\x00\x00\x00\x00-\x00\x02\x01\x01\x00\x00\x00\x0e\x00\x0c\x00\x00\x09localhost\x00\x0b\x00\x02\x01\x00ÿ\x01\x00\x01\x00\x00\x1b\x00\x03\x02\x00\x02\x00+\x00\x07\x06\x8a\x8a\x03\x04\x03\x03DÍ\x00\x05\x00\x03\x02h2\x00\x10\x00\x0e\x00\x0c\x02h2\x08http/1.1\x003\x04ï\x04íÊÊ\x00\x01\x00\x11ì\x04ÀxW\x01¥ÀªÂ\x09e\x02È hã\x9d\x18é¿&¡\x17qÐOW\x96g\x1f\x0b¯\x9cz\x85AÓk\x91¨" 400 -
+::1 - - [13/Nov/2025 23:26:44] code 400, message Bad request version ('\\x00\\x02\\x01\\x00\\x00+\\x00\\x07\\x06jj\\x03\\x04\\x03\\x03DÍ\\x00\\x05\\x00\\x03\\x02h2\\x00\\x17\\x00\\x00\\x00\\x12\\x00\\x00\\x00')
+::1 - - [13/Nov/2025 23:26:44] "\x16\x03\x01\x06ò\x01\x00\x06î\x03\x03\x9d;ç\x8b]\x01¾\x03\x91\x1f\x022êuú.3g\x0c\x85d\x9b\x1cE\x01Ñtdõ§:\x04 @MyQÛ\x83ÔA½¸\x1cb\x07Kê&:Àñ\x9chöÁ\x1e[\x95¢ðÀzRB\x00 êê\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06\x85ºº\x00\x00ÿ\x01\x00\x01\x00\x00\x0b\x00\x02\x01\x00\x00+\x00\x07\x06jj\x03\x04\x03\x03DÍ\x00\x05\x00\x03\x02h2\x00\x17\x00\x00\x00\x12\x00\x00\x00" 400 -
+::1 - - [13/Nov/2025 23:26:44] code 400, message Bad request version ('N7:æh<\\x14ØÌa\\x1a¤Råu\\x15\\x04G\\x01\\x86')
+::1 - - [13/Nov/2025 23:26:44] "\x16\x03\x01\x07\x12\x01\x00\x07\x0e\x03\x03\x1e\x16À÷D\x8f\x0bãÙ8ºÊ3Æ$ÇsÇ¾jzðìfTA\x9e*¶=Kã y»+Ç\x8fëû\x97RçÑ\x1a\x1eAd\x17£È¥\x93\x9c\x1aø\x00Kà Ú_72¸\x00 zz\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06¥êê\x00\x00\x00\x0d\x00\x12\x00\x10\x04\x03\x08\x04\x04\x01\x05\x03\x08\x05\x05\x01\x08\x06\x06\x01þ\x0d\x01\x1a\x00\x00\x01\x00\x01Ä\x00 º5Z®\x09ø*þ\x0bDÃ¶Øò\x00\x03li/\x93o[ûÞ\x8a©\x8aïY\x09«%\x00ðÕx\x1e½J×í\x05\x86¤+Ô\x17¼èd\x99på\x1b®óPwÁ\x80\x96Û+ùÉN;_ \x89Kn!ß\x9c\x16\x8eÀPU\x80ì\x13\x18Ò\x03\x0b­6Êò)á7áá/ê5)ð¥»¿F´ùÍU>\x87\x10@\x1cÏ¹\x1f7x1¥@³[\x9d¤Á\x1dN7:æh<\x14ØÌa\x1a¤Råu\x15\x04G\x01\x86" 400 -
+::1 - - [13/Nov/2025 23:26:46] code 400, message Bad request version ('³C#\\x10>\\x04\\x8cGP')
+::1 - - [13/Nov/2025 23:26:46] "\x16\x03\x01\x06Ò\x01\x00\x06Î\x03\x03<\x87Å/¡öëî\x90\x93ÒYj\x06\x0c³\x9a¢\x1d^\x82¾\x86×ËKÔX\x80\x97fD ¢ÞÑ^/ËK\x04Æ\x98ç~8\x14419\x93"È\x1e'\x05\x84à\x19¹\x0cÝ-*H\x00 ºº\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06eºº\x00\x00\x00+\x00\x07\x06**\x03\x04\x03\x03\x00\x17\x00\x00\x00\x0d\x00\x12\x00\x10\x04\x03\x08\x04\x04\x01\x05\x03\x08\x05\x05\x01\x08\x06\x06\x01\x00#\x00\x00DÍ\x00\x05\x00\x03\x02h2\x00\x0b\x00\x02\x01\x00ÿ\x01\x00\x01\x00þ\x0d\x00Ú\x00\x00\x01\x00\x01¶\x00 ¸[­³ø\x7fx\x90Á\x84J[Û\x05U0<\x9ai3T\x9c\x8f\x05\x00â\x18û\x81p\x920\x00°\x0cÆ¾2?)r¨o0\x19ÆÆ\x07>­\x1c\x09 [rÍÇÝIl¶ð[Î\x0e·=Q\x8f\x16¡H¾\x8dÅ|\x9f:nq\x16\x9fËñ«¨ý\x1f\x1d\x08þV[b\x1c\x1c¨&\x05\x0b\x81i¯®OØ÷â\x93\x922Ì¢3L\x9d>¯GGémY¤áL\x8e\x8aù·\x9aTøÏÂ\x99è\x0d³C#\x10>\x04\x8cGP" 400 -
+::1 - - [13/Nov/2025 23:26:46] code 400, message Bad request version ('sÁ\\x9fh5\\xad6¬¹\\x13F£')
+::1 - - [13/Nov/2025 23:26:46] "\x16\x03\x01\x06ò\x01\x00\x06î\x03\x03ë\x07®àç¦ô\x86®\x93®ô*e4uô`¹øú*²ú \x03nÕfª}ã \x85Jq¨ýC\x18\x92Î²¨}&ô\x9f»\x92@c\x14RM.X\x8edýµ_­¾Ï\x00 ÚÚ\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06\x85úú\x00\x00\x00\x17\x00\x00\x00\x0b\x00\x02\x01\x00þ\x0d\x00ú\x00\x00\x01\x00\x011\x00 Ñ\x03¦ÿ&é¥\x97Ò-r\x92&\x9c²Vï\x16\x1c\x15\x03ydÑ(\x01Ñ"ÙÄð>\x00Ð\x1c1\x19#d\x97\x0e¾\x85sÐ`$B\x8f/#¬\x1d/\x7f·\x01¢\x0f\x18[\x97÷$*YU\x7fZ_ö<\x87ìµ Ì\x01\x8e®uÂ\x8bó%5Ú\x86\x92\x9461áE(O\x82j\x08¡v\x0få\x9c÷\x97m \x8e\x85\x09çï\x9e*\x8d¨\x9a>NÆ sÁ\x9fh5­6¬¹\x13F£" 400 -
+::1 - - [13/Nov/2025 23:26:46] code 400, message Bad request version ('¥\\\\«Ý:VµA)ÀúÄè\\x82bÃ\\x8a\\x04«pÁ\\x0e²L\\x93')
+::1 - - [13/Nov/2025 23:26:46] "\x16\x03\x01\x06²\x01\x00\x06®\x03\x03\x9c0­sÃt\x9aÿ©æ\x99¢ÖÃö¤Üv÷{(\x9b\x94YÇÜÓô­ðV\x83 \x82 æ\x08\x86±oGcÛG\x131àÉ\x1aß\x13\x16B2b0>ÝIÖ\x0f[\x94\x07å\x00 ::\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06Eºº\x00\x00\x003\x04ï\x04íªª\x00\x01\x00\x11ì\x04Àt)\x877Ã?Õ\x16\x98ý+\x09\x1e¢f¢!ÇkIsêâ>FóGRû\x0eùlR\x94 f³ÂUèiµÞ\x06\x97\x02«\x12ë\x86G É8DÀ \x0d\x0bµ\x06(:¨Ã\x00\x16¬\x99ôà\x7f.\x8c\x825$g\x9d EPûVÖ#\x9fÔå\x94E\x12,¨t\x17x{<Õ|\x04\x14\x83Í³\x9b<PBq\x08@6¢\x0c\\Âl\x96n¢>\x84E\x10\x1a\x9a\x14é\x9cw\x82D\x92:¤c\x18k¯S\x1bÅùª\x1feÐ\x84\x1d3,A\x12d\x8a5Í\x9fì\x0f¼T\x8a Ð®\x95à@¾Ó\x13o«:\x81p\x027ÕL\x0bK\x0bzAF\x18S\x1f\x00÷Z\x99\x8b*V\x97-ò³\x99Q¢_\x0e\x14\x88\x07\x1c\x95'¹h$¡\x0d\x94\x01±\x83,\x1d¥\\«Ý:VµA)ÀúÄè\x82bÃ\x8a\x04«pÁ\x0e²L\x93\x85" 400 -
+::1 - - [13/Nov/2025 23:26:46] code 400, message Bad request version ('ÚÚ\\x13\\x01\\x13\\x02\\x13\\x03À+À/À,À0Ì©Ì¨À\\x13À\\x14\\x00\\x9c\\x00\\x9d\\x00/\\x005\\x01\\x00\\x06Eúú\\x00\\x00\\x00')
+::1 - - [13/Nov/2025 23:26:46] "\x16\x03\x01\x06²\x01\x00\x06®\x03\x03G"Yû\x92Ïòc\x10¹\x89Ûo|Õ\x80»\x1b_º¨u³·94å"?YÕ¤ Ö¹\x86Î\x96\x0b\x1f\x0dV3?xæÇ©öÕo\x9cX\x86ºÿP%\x91åå&ãñ[\x00 ÚÚ\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06Eúú\x00\x00\x00" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad HTTP/0.9 request type ('\\x16\\x03\\x01\\x07\\x12\\x01\\x00\\x07\\x0e\\x03\\x03F\\x13s>e¿]')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x07\x12\x01\x00\x07\x0e\x03\x03F\x13s>e¿]\x1c8wvV±\x8c/Hj/E·òã\x8dK" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('ÓÛÊ\\x7fÖöC*yi')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x07\x12\x01\x00\x07\x0e\x03\x03Ub/\x1adqdµ\x1fJ\x13Àóû£dð¶\x9aa$\x89\x1c \x0fyBm\x9f\x1e\x8bL ùª§ì\x83aêTFæ*µºI\x89 \x9cE\x82±ºRqË\x99ÙO\x9a6\x95wp\x00 jj\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06¥jj\x00\x00\x00-\x00\x02\x01\x01\x00\x17\x00\x00\x00\x10\x00\x0e\x00\x0c\x02h2\x08http/1.1ÿ\x01\x00\x01\x00þ\x0d\x01\x1a\x00\x00\x01\x00\x01\x82\x00 Ã\x1e.É@L\x10ò\x94u÷jÃüÍ.òu\x94jßÅÉÜºA\x02\x04±\x0do\x18\x00ða¯½tþìâ\x9fÁz²X\\Ý\x9füê\x9d\x12oóÖØàÜÕYbàö¾\x03qc\x99\x12´S\x96©\x1eØm\x91\x1f*\x09ÓÛÊ\x7fÖöC*yi" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('$\\x03{\\x01Î9lÇ`X©l*Od(f\\\\«5TgH\\x87\\x08\\x87\\x86«a\\x91')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06Ò\x01\x00\x06Î\x03\x03á\x10)s\x1cI\x9f\x98!Ò$\x10\x0c¨D\x85j/2\x91\\÷\x14Ýù}ÃTxFN· åd\x87@ä×øÌ«b×¿\x8b\x06¦®\x87\x80\x7f¯È6Ø\x03HÀ®:\x0dâ'6\x00 JJ\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06e\x1a\x1a\x00\x00\x00\x1b\x00\x03\x02\x00\x02ÿ\x01\x00\x01\x00þ\x0d\x00Ú\x00\x00\x01\x00\x01Ç\x00 pXî\x02\x1a\x957Üø\x09\\¸m­\x09\x14\x08!N\x833-\x95Ü\x04í`"?¸ë|\x00°ø¥Ð\x1bäÙ\x06áº¦¼mÜ\x86\x1bÞ­å~Ù\x1byêÛ¤2;u\x06\x99)v\x1eÿ\x8c\x0fÃõ\x13\x83Gºº²ü\x08;tíèyÒòÐ}êÃÉN\x92\x0bá)\x07í\x19\x9a\x8fü÷«-E\x90Ú¶\x95;*p\x1b\x9c\x1a\x82/6ß¿Çf³×\x0dß%\x96Kôæð,Ð\x08§|43,\x88o\x92Ö\x8eì\x10üº®Q]Ù0 \x12/èkk^ó\x82æ\x92- r"1%«¢0>\x7f\x9b\x08\x1a&îÀxï\x88½þpN»ð\x10ø\x9dC\x8eo°Ù\x99\x9aÒÝ¢lûQ\x10DÍ\x00\x05\x00\x03\x02h2\x00+\x00\x07\x06**\x03\x04\x03\x03\x00#\x00\x00\x00\x10\x00\x0e\x00\x0c\x02h2\x08http/1.1\x00\x00\x00\x0e\x00\x0c\x00\x00\x09localhost\x003\x04ï\x04í\x8a\x8a\x00\x01\x00\x11ì\x04À¾üFÈÙ¥\x1f\x15\x86wT @¥\x1cYDtúk\x0dªçCû\x10\x9e¦»KF\x1cZü\x0cI\x89I£åU¬Ì\x11\x17±\x12jvG\x01fç,þæ\x8e·\x9b\x11e¢\x1f}\x82>(Ñ'Nµ\x9aJë\x89ÎÙ i{\x85([wé\x12l\x09\x95\x11\x91\x03]ü·\x13)\x84A³³PÊ&AFðu\x81Õ\x81XWl\x98\x95J\x99FC];zMc\x09\x07ÙZE\x89Ç­\x11Àø¤X\x9aæ\x06\x19'.\\È§\x11øWËL¤\x10(\x9aØ'\x01@\x0b/)qÃ\x88\x01\x94\x89º\x11iå=#\x1bÏ×Y\x03Å\x14e¯\x94J²èFh;Ïù\x94Q\x96JÎÓñ\x05=ûp!³\x99\x87ûz\x07R8O°¡×"1\x09a+Ï\x10£pT3âF\x1c\x8a0\x81ÞLA\x17Te\x03Û{\x12`|\x917\x97gÊ\x09\x8d¤\x8e+¬\x99\x14&ÈÍ¤\x0bá·\\D\x9c\x1bÑs \x06:\x9b£À¢\x13ô\x84\x9aü\x8dúd\x90³<|NÂÈC\x8b·*±ÏP\x19\x84Ç\x00{\x0esV\x17B¥BZd¿bsvÀ\x03Äf"\x07«k\x1eê&\x95Ì!l÷\x96r9Syð\x81e\x1a¶£\x9b\x13\x8b\x02\x1a§\x8c\x1f\x98×^\x9c\x88zëð1á¹/\x80\x170\x06ì\x98!\x14\x8f\x0cB\x15*à\x13§rda O\x03|Q\x0c$\x03{\x01Î9lÇ`X©l*Od(f\\«5TgH\x87\x08\x87\x86«a\x91" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request syntax ('\\x16\\x03\\x01\\x06²\\x01\\x00\\x06®\\x03\\x03\\x7fl¡zóû&H¬Iü¾ÀóQ\\x0fì')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06²\x01\x00\x06®\x03\x03\x7fl¡zóû&H¬Iü¾ÀóQ\x0fì" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('"\\x16\\x92ä\\x80I\\x12¹\\x8fÙ\\x07')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06²\x01\x00\x06®\x03\x03Ô=>ô\x98­®<ZTH\x05mJ\x1fÈZ\x91\x9cÉº\x11\x1cSg\x08}d\x07Ë\x9eq J\x8eî\x1f"\x16\x92ä\x80I\x12¹\x8fÙ\x07" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('\\x06\\x00')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06²\x01\x00\x06®\x03\x03¼;Ï¤7^c\x01æáLcØ\x9c\x9daì²!\x96U\x95pÕµR¢Btj[à \x9fÞ$WF[\x9aÂ¢R-­\x0bÄµ¶\x15\x9f²Ê\x1bô\x94kagMºúÏòÁ\x00 ::\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06Eêê\x00\x00\x00\x0d\x00\x12\x00\x10\x04\x03\x08\x04\x04\x01\x05\x03\x08\x05\x05\x01\x08\x06\x06\x01ÿ\x01\x00\x01\x00þ\x0d\x00º\x00\x00\x01\x00\x01ñ\x00 ¯\x92¾×\x96³ä\x08\x0c\x8d\x8dHÈ/\x00\x06¦\\:ÜÀ\x90¯\x15E>\x18îè\x9cÙZ\x00\x90õÖ\x0f\x9f\x19BÏ\x8cÞ\x14´Ù\x84\x80LøsI¢B";×{ò\x09U*\x90+fÍ\x0eá\x9dË`\x84\x9c²\x82×!J¦SE¬rÃLd\x0c­\x18½aÏÈ\x9a:\x803Lfö\x97©\x81\x845S\x80%B\x91\x8d\x98^\x00h\x03Å\x01ìò\x84ÞÈ\x83w6l\x02\x88\x070\x08÷È\x01pkrp\x16áÞøÙIeS\x067p±ô\x1aíÖ\x84d#ò=r\\`9ÁfÈ¤\x91öQ%r\x12KF\x09\x06\x00" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('\\x00\\x12\\x00\\x10\\x04\\x03\\x08\\x04\\x04\\x01\\x05\\x03\\x08\\x05\\x05\\x01\\x08\\x06\\x06\\x01\\x00')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06ò\x01\x00\x06î\x03\x03s}\x92,LÎþóÒàX}\x84\x11t¤èö\x91Aé\x83\x81ì:\x15î¸Nêp¹ \\\x07\x9fe2ÒzI\x09Æ¼p\x7fb1´3sp´Úï\x88WÒynBÓçæ±\x00 ::\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06\x85ÚÚ\x00\x00\x00\x10\x00\x0e\x00\x0c\x02h2\x08http/1.1\x00\x05\x00\x05\x01\x00\x00\x00\x00\x00\x00\x00\x0e\x00\x0c\x00\x00\x09localhost\x00\x0d\x00\x12\x00\x10\x04\x03\x08\x04\x04\x01\x05\x03\x08\x05\x05\x01\x08\x06\x06\x01\x00" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('ÊÊ\\x13\\x01\\x13\\x02\\x13\\x03À+À/À,À0Ì©Ì¨À\\x13À\\x14\\x00\\x9c\\x00\\x9d\\x00/\\x005\\x01\\x00\\x06')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06ò\x01\x00\x06î\x03\x033B\x92Íð\x04 {\x82\x06ï8\x118oÜ[^£6í6ë(Æaÿ8ì°%¢ XÌ6å Û¤\x1d\\¹ú¶1&&\x9a3<\x19UR\x17ûY\x09áíT\x8fÛÖ@\x00 ÊÊ\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06\x85" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('m¨ùÒJâÖ\\x81\\x82Òc"\\x8cÖ\\x8e6$³þ<H¸\\x83¬^ÉÑK\\x00')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06ò\x01\x00\x06î\x03\x03¶\x16sÝìP\x8fX\x95Å\x0d(»Þ¥¦Jñ4\x9cÜÎM\x87®\x87\x84\x09ðwªÇ Õ7¸ m¨ùÒJâÖ\x81\x82Òc"\x8cÖ\x8e6$³þ<H¸\x83¬^ÉÑK\x00 " 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('¯§à3#3')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06²\x01\x00\x06®\x03\x03ja$\x84\x08ê I\x9f\x8d£ÿå[Ð\x9fs=Õ\x91â)\x1aTÓIî´\x0e\x9e¶6 ¯§à3#3" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request syntax ('\\x16\\x03\\x01\\x06Ò\\x01\\x00\\x06Î\\x03\\x03Ýô:\\x18é\\x80\\x05GÞ;\\x02bÜ\\x19\\x91pÇ\\x06\\x04ªñ´')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06Ò\x01\x00\x06Î\x03\x03Ýô:\x18é\x80\x05GÞ;\x02bÜ\x19\x91pÇ\x06\x04ªñ´" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad HTTP/0.9 request type ('\\x16\\x03\\x01\\x06Ò\\x01\\x00\\x06Î\\x03\\x03ô¤÷/àÌÂý\\x8dc\\x8b]\\x0ew·\\x04\\x186\\x9aÄÌ\\x00N¹>Ê')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x06Ò\x01\x00\x06Î\x03\x03ô¤÷/àÌÂý\x8dc\x8b]\x0ew·\x04\x186\x9aÄÌ\x00N¹>Ê\x0b«K9" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('þ=´PÖýß3N£\\x88T:r')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x07\x12\x01\x00\x07\x0e\x03\x03|E!\x83\x86_ø>\x10BGí\x1fä¾W\x05\x1c\x95\x9d\x93}tõ\x12\x86Z^\x89ä\\\x80 õ\x8cá\x1f_ï¥ó½\x9c2N­û\x91 \x85þ=´PÖýß3N£\x88T:r" 400 -
+::1 - - [13/Nov/2025 23:26:47] code 400, message Bad request version ('\\x00\\x02\\x01\\x00\\x00')
+::1 - - [13/Nov/2025 23:26:47] "\x16\x03\x01\x07\x12\x01\x00\x07\x0e\x03\x03\x7fR¨ýeY' \x94¦JÒÈÅ©\x02Z¼Õö¤\x84@X=@ØZ\x0cS±' },óèJ\x06\x83\x9a­\x0b(R\x838n\x05´Ø°\x86\\cd\x08X´ê\x9aâ¾IÓ\x00 ÚÚ\x13\x01\x13\x02\x13\x03À+À/À,À0Ì©Ì¨À\x13À\x14\x00\x9c\x00\x9d\x00/\x005\x01\x00\x06¥ZZ\x00\x00ÿ\x01\x00\x01\x00\x00\x10\x00\x0e\x00\x0c\x02h2\x08http/1.1\x00\x1b\x00\x03\x02\x00\x02\x00\x05\x00\x05\x01\x00\x00\x00\x00\x00\x12\x00\x00\x00\x00\x00\x0e\x00\x0c\x00\x00\x09localhost\x00\x0b\x00\x02\x01\x00\x00" 400 -
+::1 - - [18/Nov/2025 02:49:40] code 404, message File not found
+::1 - - [18/Nov/2025 02:49:40] code 404, message File not found
+::1 - - [18/Nov/2025 02:49:40] "GET /.well-known/resource-that-should-not-exist-whose-status-code-should-not-be-200 HTTP/1.1" 404 -
+::1 - - [18/Nov/2025 02:49:40] "GET /.well-known/change-password HTTP/1.1" 404 -
+::1 - - [18/Nov/2025 02:49:40] "GET / HTTP/1.1" 200 -
+::1 - - [18/Nov/2025 02:49:40] "GET /main.jpg HTTP/1.1" 304 -
+::1 - - [18/Nov/2025 02:49:40] "GET /index.css HTTP/1.1" 304 -
+::1 - - [18/Nov/2025 02:49:41] code 404, message File not found
+::1 - - [18/Nov/2025 02:49:41] "GET /favicon.ico HTTP/1.1" 404 -

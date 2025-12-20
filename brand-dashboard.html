@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Dashboard - Collabzy</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Collabzy<span>✨</span></div>
+        <nav>
+            <a href="messages.html">💬 Messages</a>
+            <a href="brand-dashboard.html" style="color: #FFD700;">Dashboard</a>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Welcome Hero -->
+        <section class="welcome-hero">
+            <div class="welcome-content">
+                <div class="welcome-badge">
+                    <span>🏢</span>
+                    <span>Brand Dashboard</span>
+                </div>
+                <h1 class="welcome-title">Welcome back, <span id="brandName">Brand</span>!</h1>
+                <p class="welcome-subtitle">Manage your campaigns, discover creators, and grow your brand presence.</p>
+                <div class="welcome-actions">
+                    <a href="discover-creators.html" class="btn btn-primary">🔍 Discover Creators</a>
+                    <a href="messages.html" class="btn btn-outline">💬 View Messages</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Profile Section (Instagram Style) -->
+        <section class="profile-section">
+            <div class="profile-card">
+                <div class="profile-container">
+                    <div class="profile-left">
+                        <div class="profile-picture">
+                            <img id="brandLogo" src="assets/logos/default-brand-logo.svg" alt="Brand Logo">
+                            <button onclick="document.getElementById('logoUpload').click()" class="change-photo-btn">
+                                Change profile photo
+                            </button>
+                        </div>
+                        <input type="file" id="logoUpload" accept="image/*" style="display: none;" onchange="handleLogoUpload(event)">
+                    </div>
+                    <div class="profile-right">
+                        <div class="profile-username">
+                            <h2 id="profileName">Brand Name</h2>
+                            <button onclick="document.getElementById('logoUpload').click()" class="btn-edit">Edit profile</button>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-item-inline">
+                                <span class="stat-value-inline" id="totalCampaigns">12</span>
+                                <span class="stat-label-inline">campaigns</span>
+                            </div>
+                            <div class="stat-item-inline">
+                                <span class="stat-value-inline" id="totalCreators">127</span>
+                                <span class="stat-label-inline">creators</span>
+                            </div>
+                            <div class="stat-item-inline">
+                                <span class="stat-value-inline" id="totalReachStat">2.4M</span>
+                                <span class="stat-label-inline">reach</span>
+                            </div>
+                        </div>
+                        <div class="profile-bio">
+                            <p class="bio-name"><strong id="brandFullName">Brand Name</strong></p>
+                            <p class="bio-text">Building amazing campaigns 🚀<br>Connecting with creators worldwide 🌍</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-icon">🚀</span>
+                <div class="stat-value" id="activeCampaigns">0</div>
+                <div class="stat-label">Active Campaigns</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">👥</span>
+                <div class="stat-value" id="connectedCreators">0</div>
+                <div class="stat-label">Connected Creators</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">📊</span>
+                <div class="stat-value" id="totalReach">0</div>
+                <div class="stat-label">Total Reach</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">💰</span>
+                <div class="stat-value" id="budget">$0</div>
+                <div class="stat-label">Total Budget</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">⚡ Quick Actions</h2>
+                    <p class="section-subtitle">Jump into what matters most</p>
+                </div>
+            </div>
+            <div class="links-grid">
+                <a href="discover-creators.html" class="link-card">
+                    <div class="link-icon">🔍</div>
+                    <div class="link-content">
+                        <h3>Discover Creators</h3>
+                        <p>Find the perfect influencers for your brand</p>
+                    </div>
+                </a>
+                <a href="messages.html" class="link-card">
+                    <div class="link-icon">💬</div>
+                    <div class="link-content">
+                        <h3>Messages</h3>
+                        <p>Chat with creators and manage conversations</p>
+                    </div>
+                </a>
+                <a href="#" class="link-card">
+                    <div class="link-icon">📈</div>
+                    <div class="link-content">
+                        <h3>Campaign Analytics</h3>
+                        <p>Track performance and ROI</p>
+                    </div>
+                </a>
+                <a href="#" class="link-card">
+                    <div class="link-icon">💼</div>
+                    <div class="link-content">
+                        <h3>My Campaigns</h3>
+                        <p>View and manage all your campaigns</p>
+                    </div>
+                </a>
+                <a href="#" class="link-card">
+                    <div class="link-icon">⭐</div>
+                    <div class="link-content">
+                        <h3>Saved Creators</h3>
+                        <p>Quick access to your favorite creators</p>
+                    </div>
+                </a>
+                <a href="#" class="link-card">
+                    <div class="link-icon">⚙️</div>
+                    <div class="link-content">
+                        <h3>Settings</h3>
+                        <p>Manage your account and preferences</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Creators Directory -->
+        <section class="section" id="creators-directory-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">👤 Creators on Collabzy</h2>
+                    <p class="section-subtitle">Browse a few creators and start chatting</p>
+                </div>
+            </div>
+            <div id="creatorsDirectory" class="links-grid"></div>
+        </section>
+
+        <!-- Budget Proposals -->
+        <section class="section" id="budget-proposals">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">💰 Budget Proposals</h2>
+                    <p class="section-subtitle">Track your collaboration proposals with creators</p>
+                </div>
+            </div>
+            <div id="proposalsContainer" style="margin-top: 20px;">
+                <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.6);">
+                    Loading proposals...
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">📊 Recent Activity</h2>
+                    <p class="section-subtitle">Stay updated with your latest interactions</p>
+                </div>
+            </div>
+            <div class="links-grid">
+                <div class="link-card" style="cursor: default;">
+                    <div class="link-icon">📝</div>
+                    <div class="link-content">
+                        <h3>Getting Started</h3>
+                        <p>Start exploring creators and launch your first campaign</p>
+                    </div>
+                </div>
+                <div class="link-card" style="cursor: default;">
+                    <div class="link-icon">🎯</div>
+                    <div class="link-content">
+                        <h3>Campaign Tips</h3>
+                        <p>Learn best practices for successful collaborations</p>
+                    </div>
+                </div>
+                <div class="link-card" style="cursor: default;">
+                    <div class="link-icon">📖</div>
+                    <div class="link-content">
+                        <h3>Help Center</h3>
+                        <p>Find answers to common questions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+
+        // Load brand profile
+        async function loadBrandProfile() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+            if (!token) {
+                window.location.href = 'brandlogin.html';
+                return;
+            }
+
+            // Display brand name
+            document.getElementById('brandName').textContent = user.name || 'Brand';
+            document.getElementById('profileName').textContent = user.name || 'Brand Name';
+            document.getElementById('brandFullName').textContent = user.name || 'Brand Name';
+
+            // Load dashboard stats (placeholder for now)
+            try {
+                // You can fetch real data from your backend here
+                document.getElementById('activeCampaigns').textContent = '3';
+                document.getElementById('connectedCreators').textContent = '12';
+                document.getElementById('totalReach').textContent = '2.4M';
+                document.getElementById('budget').textContent = '$15K';
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Handle logo upload
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Check file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file');
+                return;
+            }
+
+            // Check file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size should be less than 5MB');
+                return;
+            }
+
+            // Read and display the image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const logoImg = document.getElementById('brandLogo');
+                logoImg.src = e.target.result;
+                
+                // Save to localStorage (in production, upload to server)
+                localStorage.setItem('brandLogo', e.target.result);
+                
+                alert('Logo uploaded successfully! ✨');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Load saved logo if exists
+        function loadSavedLogo() {
+            const savedLogo = localStorage.getItem('brandLogo');
+            if (savedLogo) {
+                document.getElementById('brandLogo').src = savedLogo;
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Load budget proposals
+        async function loadBudgetProposals() {
+            try {
+                const response = await fetch(`${API_URL}/brand-creator/my-proposals`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                const container = document.getElementById('proposalsContainer');
+
+                if (data.success && data.data.length > 0) {
+                    container.innerHTML = data.data.map(proposal => `
+                        <div class="link-card" style="margin-bottom: 16px; padding: 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <div>
+                                    <h3 style="color: #10B981; margin-bottom: 8px;">${proposal.creator.displayName}</h3>
+                                    <p style="color: rgba(255, 255, 255, 0.7); margin: 4px 0;">
+                                        <strong>Amount:</strong> $${proposal.amount} USD
+                                    </p>
+                                    <p style="color: rgba(255, 255, 255, 0.7); margin: 4px 0;">
+                                        <strong>Campaign:</strong> ${proposal.campaignType.replace('_', ' ')}
+                                    </p>
+                                    <p style="color: rgba(255, 255, 255, 0.7); margin: 4px 0;">
+                                        <strong>Message:</strong> ${proposal.message || 'No message'}
+                                    </p>
+                                </div>
+                                <div>
+                                    <span style="padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; 
+                                        background: ${proposal.status === 'accepted' ? 'rgba(16, 185, 129, 0.2)' : 
+                                                     proposal.status === 'rejected' ? 'rgba(239, 68, 68, 0.2)' : 
+                                                     'rgba(255, 215, 0, 0.2)'};
+                                        color: ${proposal.status === 'accepted' ? '#10B981' : 
+                                                proposal.status === 'rejected' ? '#ef4444' : '#ffd700'};">
+                                        ${proposal.status.toUpperCase()}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.6);">
+                            <p>No budget proposals yet.</p>
+                            <a href="discover-creators.html" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">
+                                Discover Creators
+                            </a>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading proposals:', error);
+                document.getElementById('proposalsContainer').innerHTML = 
+                    '<div style="text-align: center; padding: 40px; color: rgba(255, 255, 255, 0.6);">Error loading proposals</div>';
+            }
+        }
+
+        // Load profile on page load
+        window.addEventListener('load', () => {
+            loadBrandProfile();
+            loadSavedLogo();
+            loadBudgetProposals();
+            loadCreatorsSummary();
+        });
+
+        // Summary of creators and a small directory
+        async function loadCreatorsSummary() {
+            const token = localStorage.getItem('token');
+            try {
+                const res = await fetch(`${API_URL}/brand-creator/discover`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data && data.success) {
+                    // Update stat tile
+                    const count = data.count || (data.data ? data.data.length : 0);
+                    const statEl = document.getElementById('connectedCreators');
+                    if (statEl) statEl.textContent = count;
+
+                    // Render first 6 creators
+                    const list = (data.data || []).slice(0, 6);
+                    const wrap = document.getElementById('creatorsDirectory');
+                    if (wrap) {
+                        wrap.innerHTML = list.map(c => `
+                            <a class="link-card" href="messages.html?userId=${c.user?._id || ''}&name=${encodeURIComponent(c.displayName || c.user?.name || 'Creator')}">
+                                <div class=\"link-icon\">👤</div>
+                                <div class=\"link-content\">
+                                    <h3>${c.displayName || (c.user?.name || 'Creator')}</h3>
+                                    <p>${(c.category || []).slice(0,3).join(', ')}</p>
+                                </div>
+                            </a>
+                        `).join('');
+                    }
+                }
+            } catch (e) {
+                console.warn('Failed to load creators summary', e);
+            }
+        }
+    </script>
+</body>
+</html>

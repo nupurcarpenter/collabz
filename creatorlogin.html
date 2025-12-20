@@ -3,38 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Collabzy</title>
-    <link rel="stylesheet" href="stylelogin.css">
+    <title>Creator Login - Collabzy</title>
+    <link rel="stylesheet" href="auth.css">
+    <link rel="preload" href="image.jpg" as="image">
+    <style>
+        /* Page background image */
+        body {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('image.jpg') center / cover no-repeat fixed;
+        }
+
+        /* Make card single-column and slightly transparent so the image is visible */
+        .auth-container {
+            grid-template-columns: 1fr !important;
+            max-width: 700px;
+            margin: 40px auto;
+            background: rgba(0, 0, 0, 0.30) !important;
+        }
+
+        .form-section {
+            background: transparent !important;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+    </style>
 </head>
 <body>
+    <div class="particles" id="particles"></div>
 
-    <div class="login-container">
+    <div class="auth-container">
         <div class="form-section">
-            <h2>LOGIN AS CREATOR!! </h2>
-            <p>Please enter your credentials.</p>
+            <div class="logo">Collabzy<span>✨</span></div>
+            <div class="welcome-text">
+                <h1>Welcome Back, Creator</h1>
+                <p>Log in to manage your collaborations and view brand proposals.</p>
+            </div>
             
-        
-
-            <form>
-                <input type="email" placeholder="Enter your email" required>
-                <input type="password" placeholder="Enter your password" required>
-                
-                
-                <div class="forgot-password">
-                    <a href="#">Forgot password?</a>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="your.email@example.com" required>
                 </div>
-
-                <button type="submit" class="login-btn">Log in</button>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Sign In</button>
+                <div id="message"></div>
             </form>
 
-            <p class="signup-link">Trying to log in as a Brand? <a href="brandlogin.html">Log in</a></p>
-            <p class="signup-link">Don't have account? <a href="signup.html">Signup</a></p>
+            <p class="login-link">Don't have an account? 
+                <a href="signup.html">Create Account</a> | 
+                <a href="brandlogin.html">Login as Brand</a>
+            </p>
         </div>
         
-        <div class="image-section">
-            <img src="hero.jpeg" alt="Login Background">
-        </div>
+        
     </div>
+    
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
 
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password,
+                        role: 'creator'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    messageDiv.textContent = '✓ Login successful! Redirecting...';
+                    messageDiv.classList.add('success');
+                    messageDiv.classList.remove('error');
+
+                    // Save token to localStorage
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+
+                    // Redirect to creator dashboard
+                    setTimeout(() => {
+                        window.location.href = 'creator-dashboard.html';
+                    }, 1000);
+                } else {
+                    messageDiv.textContent = '✗ ' + (data.message || 'Login failed');
+                    messageDiv.classList.add('error');
+                    messageDiv.classList.remove('success');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                messageDiv.textContent = '✗ An error occurred. Please try again.';
+                messageDiv.classList.add('error');
+                messageDiv.classList.remove('success');
+            }
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Collabzy</title>
+    <link rel="stylesheet" href="messages.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Collabzy<span>✨</span></div>
+        <nav id="mainNav">
+            <!-- Show when logged in -->
+            <div id="userNav" style="display: flex; gap: 15px; align-items: center;">
+                <span id="welcomeMessage" style="color: #FFD700; font-weight: 600;"></span>
+                <a href="messages.html" class="btn-icon active" title="Messages">
+                    💬
+                </a>
+                <a href="#" id="dashboardLink" class="btn">Dashboard</a>
+                <button onclick="logout()" class="btn-logout">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Messages Container -->
+    <div class="messages-container">
+        <!-- Sidebar - Conversations List -->
+        <div class="conversations-sidebar">
+            <div class="sidebar-header">
+                <h2>Messages</h2>
+                <button class="btn-new-chat" onclick="showNewChatModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    New Chat
+                </button>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchConversations" placeholder="Search conversations..." />
+            </div>
+
+            <div id="conversationsList" class="conversations-list">
+                <div class="loading">Loading conversations...</div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area" id="chatArea">
+            <div class="empty-state">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="rgba(255,215,0,0.3)" stroke-width="1.5">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <h3>Select a conversation</h3>
+                <p>Choose a conversation from the list or start a new chat</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Chat Modal -->
+    <div id="newChatModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Start New Conversation</h3>
+                <button class="modal-close" onclick="closeNewChatModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="userSearch" placeholder="Search users by name or email..." />
+                <div id="userSearchResults" class="user-search-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+        let currentConversationId = null;
+        let currentUser = null;
+        let conversations = [];
+        let pollingInterval = null;
+        let deepUserIdResolved = null; // resolved from userId/brandId/creatorId deeplink
+
+        // Check auth on load
+        window.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+            if (!token || !user._id) {
+                window.location.href = 'brandlogin.html';
+                return;
+            }
+
+            currentUser = user;
+            const welcomeEl = document.getElementById('welcomeMessage');
+            if (welcomeEl) welcomeEl.textContent = `Hey, ${user.name}!`;
+            document.getElementById('dashboardLink').href = user.role === 'brand' ? 'brand-dashboard.html' : 'creator-dashboard.html';
+
+            await loadConversations();
+            startPolling();
+
+            // Deep-link: resolve brand/creator ids to user id and open/start chat
+            try {
+                await handleDeepLink();
+            } catch (e) {
+                console.warn('Deep-link handling failed:', e);
+            }
+        });
+
+        async function handleDeepLink() {
+            const token = localStorage.getItem('token');
+            const params = new URLSearchParams(location.search);
+            const userId = params.get('userId');
+            const brandId = params.get('brandId');
+            const creatorId = params.get('creatorId');
+
+            let resolved = null;
+            if (userId) {
+                resolved = userId;
+            } else if (brandId) {
+                const r = await fetch(`${API_URL}/brand-creator/brand/${brandId}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const d = await r.json();
+                resolved = d?.data?.user?._id || null;
+            } else if (creatorId) {
+                const r = await fetch(`${API_URL}/brand-creator/creator/${creatorId}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const d = await r.json();
+                resolved = d?.data?.user?._id || null;
+            }
+
+            deepUserIdResolved = resolved;
+            if (resolved) {
+                const existing = conversations.find(c => c.participants.some(p => p._id === resolved));
+                if (existing) {
+                    openConversation(existing._id);
+                } else {
+                    await startConversation(resolved);
+                }
+            }
+        }
+
+        // Load conversations
+        async function loadConversations() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/messages/conversations`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    conversations = data.conversations;
+                    renderConversations();
+                }
+            } catch (error) {
+                console.error('Error loading conversations:', error);
+            }
+        }
+
+        // Render conversations list
+        function renderConversations() {
+            const list = document.getElementById('conversationsList');
+
+            if (conversations.length === 0) {
+                list.innerHTML = '<div class="no-conversations">No conversations yet</div>';
+                return;
+            }
+
+            list.innerHTML = conversations.map(conv => {
+                const otherUser = conv.participants.find(p => p._id !== currentUser._id);
+                const lastMsg = conv.lastMessage?.content || 'No messages yet';
+                const isUnread = conv.lastMessage && !conv.lastMessage.readBy?.includes(currentUser._id);
+
+                return `
+                    <div class="conversation-item ${currentConversationId === conv._id ? 'active' : ''} ${isUnread ? 'unread' : ''}" 
+                         onclick="openConversation('${conv._id}')">
+                        <div class="conversation-avatar">${otherUser?.name?.[0] || '?'}</div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <h4>${otherUser?.name || 'Unknown User'}</h4>
+                                <span class="conversation-role">${otherUser?.role || ''}</span>
+                            </div>
+                            <p class="conversation-last-message">${lastMsg.substring(0, 40)}${lastMsg.length > 40 ? '...' : ''}</p>
+                        </div>
+                        ${isUnread ? '<div class="unread-indicator"></div>' : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Open conversation
+        async function openConversation(conversationId) {
+            currentConversationId = conversationId;
+            renderConversations();
+
+            const conversation = conversations.find(c => c._id === conversationId);
+            const otherUser = conversation.participants.find(p => p._id !== currentUser._id);
+
+            const chatArea = document.getElementById('chatArea');
+            chatArea.innerHTML = `
+                <div class="chat-header">
+                    <div class="chat-user-info">
+                        <div class="chat-avatar">${otherUser?.name?.[0] || '?'}</div>
+                        <div>
+                            <h3>${otherUser?.name || 'Unknown User'}</h3>
+                            <span class="user-role">${otherUser?.role || ''}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="messages-list" id="messagesList"></div>
+                <div class="message-input-container">
+                    <textarea id="messageInput" placeholder="Type your message..." rows="1"></textarea>
+                    <button class="btn-send" onclick="sendMessage()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                        Send
+                    </button>
+                </div>
+            `;
+
+            await loadMessages(conversationId);
+            await markAsRead(conversationId);
+
+            // Auto-resize textarea
+            const textarea = document.getElementById('messageInput');
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+
+            // Send on Enter (Shift+Enter for new line)
+            textarea.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        }
+
+        // Load messages
+        async function loadMessages(conversationId) {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/messages/conversations/${conversationId}/messages`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    renderMessages(data.messages);
+                }
+            } catch (error) {
+                console.error('Error loading messages:', error);
+            }
+        }
+
+        // Render messages
+        function renderMessages(messages) {
+            const list = document.getElementById('messagesList');
+
+            if (messages.length === 0) {
+                list.innerHTML = '<div class="no-messages">No messages yet. Start the conversation!</div>';
+                return;
+            }
+
+            list.innerHTML = messages.map(msg => `
+                <div class="message ${msg.sender._id === currentUser._id ? 'sent' : 'received'}">
+                    <div class="message-content">${escapeHtml(msg.content)}</div>
+                    <div class="message-time">${formatTime(msg.createdAt)}</div>
+                </div>
+            `).join('');
+
+            list.scrollTop = list.scrollHeight;
+        }
+
+        // Send message
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const content = input.value.trim();
+            if (!content) return;
+
+            const token = localStorage.getItem('token');
+            const params = new URLSearchParams(location.search);
+            const userIdFromUrl = params.get('userId');
+            const fallbackRecipient = userIdFromUrl || deepUserIdResolved || params.get('brandId') || params.get('creatorId');
+
+            // Build request body: prefer existing conversation; else use resolved recipient id
+            const body = currentConversationId
+                ? { conversationId: currentConversationId, content }
+                : (deepUserIdResolved || userIdFromUrl)
+                    ? { recipientId: (deepUserIdResolved || userIdFromUrl), content }
+                    : null;
+
+            if (!body) {
+                alert('Select a conversation or open Messages from a user profile.');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/messages/send`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                let data = {};
+                try { data = await response.json(); } catch {}
+
+                if (response.ok && data.success) {
+                    input.value = '';
+                    input.style.height = 'auto';
+                    await loadConversations();
+                    if (data.conversationId) currentConversationId = data.conversationId;
+                    if (currentConversationId) await loadMessages(currentConversationId);
+                } else {
+                    alert(data.message || 'Failed to send message');
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+            }
+        }
+
+        // Mark as read
+        async function markAsRead(conversationId) {
+            try {
+                const token = localStorage.getItem('token');
+                await fetch(`${API_URL}/messages/conversations/${conversationId}/read`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+            } catch (error) {
+                console.error('Error marking as read:', error);
+            }
+        }
+
+        // New chat modal
+        function showNewChatModal() {
+            document.getElementById('newChatModal').style.display = 'flex';
+        }
+
+        function closeNewChatModal() {
+            document.getElementById('newChatModal').style.display = 'none';
+            document.getElementById('userSearch').value = '';
+            document.getElementById('userSearchResults').innerHTML = '';
+        }
+
+        // Search users
+        let searchTimeout;
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('userSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    clearTimeout(searchTimeout);
+                    const query = e.target.value.trim();
+
+                    if (query.length < 2) {
+                        document.getElementById('userSearchResults').innerHTML = '';
+                        return;
+                    }
+
+                    searchTimeout = setTimeout(() => searchUsers(query), 300);
+                });
+            }
+        });
+
+        async function searchUsers(query) {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/messages/search-users?query=${encodeURIComponent(query)}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    renderUserResults(data.users);
+                }
+            } catch (error) {
+                console.error('Error searching users:', error);
+            }
+        }
+
+        function renderUserResults(users) {
+            const results = document.getElementById('userSearchResults');
+
+            if (users.length === 0) {
+                results.innerHTML = '<div class="no-results">No users found</div>';
+                return;
+            }
+
+            results.innerHTML = users.map(user => `
+                <div class="user-result" onclick="startConversation('${user._id}')">
+                    <div class="user-avatar">${user.name[0]}</div>
+                    <div class="user-info">
+                        <h4>${user.name}</h4>
+                        <p>${user.email} • ${user.role}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function startConversation(userId) {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_URL}/messages/send`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        recipientId: userId,
+                        content: 'Hi there! 👋'
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    closeNewChatModal();
+                    await loadConversations();
+                    openConversation(data.conversationId);
+                }
+            } catch (error) {
+                console.error('Error starting conversation:', error);
+            }
+        }
+
+        // Polling for new messages
+        function startPolling() {
+            pollingInterval = setInterval(async () => {
+                await loadConversations();
+                if (currentConversationId) {
+                    await loadMessages(currentConversationId);
+                }
+            }, 5000); // Poll every 5 seconds
+        }
+
+        // Utility functions
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+
+            if (diff < 60000) return 'Just now';
+            if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
+            if (diff < 86400000) return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Check login status
+        function checkLoginStatus() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            if (token && user.name) {
+                document.getElementById('welcomeMessage').textContent = `Hey, ${user.name}!`;
+                
+                const dashboardLink = document.getElementById('dashboardLink');
+                if (user.role === 'brand') {
+                    dashboardLink.href = 'brand-dashboard.html';
+                } else if (user.role === 'creator') {
+                    dashboardLink.href = 'creator-dashboard.html';
+                }
+            } else {
+                // Redirect to login if not authenticated
+                window.location.href = 'brandlogin.html';
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Call checkLoginStatus on page load
+        window.addEventListener('load', checkLoginStatus);
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (pollingInterval) {
+                clearInterval(pollingInterval);
+            }
+        });
+    </script>
+</body>
+</html>
+

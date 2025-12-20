@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Brands - Collabzy</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <style>
+        .filters-section {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 31, 63, 0.4));
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .brand-card {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 31, 63, 0.3));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 1s ease;
+            cursor: pointer;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+        }
+
+        .brand-header {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .brand-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10B981, #001f3f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .brand-info h3 {
+            margin: 0 0 4px 0;
+            color: #10B981;
+            font-size: 18px;
+        }
+
+        .brand-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 4px 0;
+        }
+
+        .category-badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .brand-description {
+            margin: 16px 0;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .brand-details {
+            margin: 12px 0;
+            padding: 12px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .detail-icon {
+            font-size: 16px;
+        }
+
+        .brand-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 1s ease;
+        }
+
+        .btn-message {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: #000;
+        }
+
+        .btn-view {
+            background: transparent;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #10B981;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .no-brands {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Collabzy<span>✨</span></div>
+        <nav>
+            <a href="creator-dashboard.html">Dashboard</a>
+            <a href="discover-brands.html" style="color: #10B981;">Discover Brands</a>
+            <a href="messages.html">Messages</a>
+            <button id="logoutBtn" class="btn-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <section class="welcome-hero">
+            <div class="welcome-content">
+                <h2 class="section-label">Discover</h2>
+                <h1 class="welcome-title">Find Brands to Collaborate With</h1>
+                <p class="welcome-subtitle">Connect with brands looking for talented creators like you.</p>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters-section">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label>Search Brands</label>
+                    <input type="text" id="searchBrand" placeholder="Search by brand name...">
+                </div>
+
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                        <option value="fashion">Fashion</option>
+                        <option value="tech">Tech</option>
+                        <option value="fitness">Fitness</option>
+                        <option value="beauty">Beauty</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="food">Food</option>
+                        <option value="travel">Travel</option>
+                        <option value="lifestyle">Lifestyle</option>
+                        <option value="education">Education</option>
+                        <option value="entertainment">Entertainment</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Sort By</label>
+                    <select id="filterSort">
+                        <option value="">Default</option>
+                        <option value="newest">Newest First</option>
+                        <option value="name">Name (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="applyFilters()" class="btn-primary">Apply Filters</button>
+        </section>
+
+        <!-- Brands Grid -->
+        <div id="brandsContainer">
+            <div class="loading">Loading brands...</div>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+        let brands = [];
+
+        // Check authentication
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+        if (!token || user.role !== 'creator') {
+            window.location.href = 'creatorlogin.html';
+        }
+
+        // Load brands
+        async function loadBrands() {
+            try {
+                const params = new URLSearchParams();
+                const category = document.getElementById('filterCategory').value;
+                const search = document.getElementById('searchBrand').value;
+                const sortBy = document.getElementById('filterSort').value;
+
+                if (category) params.append('category', category);
+                if (search) params.append('search', search);
+                if (sortBy) params.append('sortBy', sortBy);
+
+                const response = await fetch(`${API_URL}/brand-creator/discover-brands?${params}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    brands = data.data;
+                    displayBrands();
+                }
+            } catch (error) {
+                console.error('Error loading brands:', error);
+                document.getElementById('brandsContainer').innerHTML = 
+                    '<div class="no-brands">Error loading brands. Please try again.</div>';
+            }
+        }
+
+        function displayBrands() {
+            const container = document.getElementById('brandsContainer');
+            
+            if (brands.length === 0) {
+                container.innerHTML = '<div class="no-brands">No brands found matching your criteria.</div>';
+                return;
+            }
+
+            container.innerHTML = '<div class="brands-grid">' + 
+                brands.map(brand => `
+                    <div class="brand-card">
+                        <div class="brand-header">
+                            <div class="brand-avatar">${brand.brandName.charAt(0)}</div>
+                            <div class="brand-info">
+                                <h3>${brand.brandName}</h3>
+                                <div class="brand-categories">
+                                    ${brand.category && brand.category.length > 0 ? 
+                                        brand.category.map(cat => `<span class="category-badge">${cat}</span>`).join('') :
+                                        '<span class="category-badge">General</span>'
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        ${brand.description ? `
+                            <div class="brand-description">
+                                ${brand.description}
+                            </div>
+                        ` : ''}
+
+                        <div class="brand-details">
+                            ${brand.industry ? `
+                                <div class="detail-item">
+                                    <span class="detail-icon">🏢</span>
+                                    <span>${brand.industry}</span>
+                                </div>
+                            ` : ''}
+                            ${brand.location && brand.location.city ? `
+                                <div class="detail-item">
+                                    <span class="detail-icon">📍</span>
+                                    <span>${brand.location.city}${brand.location.country ? ', ' + brand.location.country : ''}</span>
+                                </div>
+                            ` : ''}
+                            ${brand.website ? `
+                                <div class="detail-item">
+                                    <span class="detail-icon">🌐</span>
+                                    <span>${brand.website}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="brand-actions">
+                            <button class="btn-small btn-message" onclick="messageBrand('${brand._id}', '${brand.brandName}')">
+                                Message Brand
+                            </button>
+                            <button class="btn-small btn-view" onclick="viewBrandDetails('${brand._id}')">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                `).join('') +
+            '</div>';
+        }
+
+        function applyFilters() {
+            loadBrands();
+        }
+
+        function messageBrand(brandId, brandName) {
+            // Redirect to messages page with brand context
+            window.location.href = `messages.html?brandId=${brandId}&brandName=${encodeURIComponent(brandName)}`;
+        }
+
+        function viewBrandDetails(brandId) {
+            // Could open a modal or redirect to a details page
+            alert(`Brand details for ${brandId} - Feature coming soon!`);
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        });
+
+        // Real-time search
+        document.getElementById('searchBrand').addEventListener('input', () => {
+            clearTimeout(window.searchTimeout);
+            window.searchTimeout = setTimeout(() => {
+                loadBrands();
+            }, 500);
+        });
+
+        // Initial load
+        loadBrands();
+    </script>
+</body>
+</html>
+
